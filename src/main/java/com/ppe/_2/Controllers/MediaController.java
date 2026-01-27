@@ -2,6 +2,7 @@ package com.ppe._2.Controllers;
 
 
 import com.ppe._2.Models.Medias;
+import com.ppe._2.Models.ProfilJoueurs;
 import com.ppe._2.Services.MediasService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -9,10 +10,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/Medias")
+@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/medias")
 public class MediaController {
 
     private final MediasService mediasService;
@@ -63,4 +66,12 @@ public class MediaController {
         mediasService.supprimer(id);
         return ResponseEntity.noContent().build();
     }
+
+    /*@GetMapping("/email/{email}")
+    public ResponseEntity<Medias> getByEmail(@PathVariable String email) {
+        Optional<Medias> medias = mediasService.trouverParEmail(email);
+
+        return medias.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }*/
 }

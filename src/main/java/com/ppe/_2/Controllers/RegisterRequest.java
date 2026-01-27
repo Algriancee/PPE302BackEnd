@@ -8,16 +8,19 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class RegisterRequest {
 
-    private String nom;
-    private String prenom;
+    private String nomUtlisateur;
+    //private String prenom;
     private String email;
-
+    private String telephone;
+    private LocalDate dateInscription;
     private String password;
     private Role role;
 }

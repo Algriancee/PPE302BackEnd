@@ -4,6 +4,7 @@ import jakarta.servlet.Filter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -35,12 +36,22 @@ public class SecurityConfiguration {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())// ✅ nouvelle syntaxe
-                .authorizeHttpRequests(auth -> auth
+                /*.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers(POST,"/api/v1/auth/register").permitAll()
-                        .requestMatchers(POST,"/User").permitAll()
+                        .requestMatchers(POST,"/Joueurs").permitAll()
                         .requestMatchers(POST,"/api/v1/auth/authenticate").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/Joueurs/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/Joueurs").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/ProfilJoueurs/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/ProfilJoueurs").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/Medias/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/Medias").permitAll()
+                        .requestMatchers("/Medias/**").authenticated()
                         .anyRequest().authenticated()
+                )*/
+                .authorizeHttpRequests(auth -> auth
+                        .anyRequest().permitAll() // donner accès à toutes les routes
                 )
                 .sessionManagement(sess -> sess
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)

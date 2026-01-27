@@ -1,5 +1,6 @@
 package com.ppe._2.Models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,6 +25,7 @@ public class Medias {
 
     @ManyToOne
     @JoinColumn(name = "joueur_id")
+    @JsonBackReference
     private Joueurs joueur;
 
 }

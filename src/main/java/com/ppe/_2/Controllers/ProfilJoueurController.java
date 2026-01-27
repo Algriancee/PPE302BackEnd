@@ -1,6 +1,7 @@
 package com.ppe._2.Controllers;
 
 
+import com.ppe._2.Models.Joueurs;
 import com.ppe._2.Models.ProfilJoueurs;
 import com.ppe._2.Services.ProfilJoueursService;
 import lombok.RequiredArgsConstructor;
@@ -8,9 +9,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/ProfilJoueurs")
 public class ProfilJoueurController {
 
@@ -58,4 +61,12 @@ public class ProfilJoueurController {
         profilJoueursService.supprimer(id);
         return ResponseEntity.noContent().build();
     }
+
+    /*@GetMapping("/email/{email}")
+    public ResponseEntity<ProfilJoueurs> getByEmail(@PathVariable String email) {
+        Optional<ProfilJoueurs> profilJoueurs = profilJoueursService.trouverParEmail(email);
+
+        return profilJoueurs.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }*/
 }

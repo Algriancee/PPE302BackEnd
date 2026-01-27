@@ -33,16 +33,16 @@ public class AuthenticationController {
         return ResponseEntity.ok(service.authenticate(request));
     }
 
-    /*@GetMapping("/eleves")
-    public List<User> getAllEleves() {
-        return service.getAllEleves();
+    @GetMapping("/joueurs")
+    public List<User> getAllJoueurs() {
+        return service.getAllJoueurs();
     }
 
-    @GetMapping("/Parents")
-    public List<User> getAllParents() {
-        return service.getAllParents();
+    @GetMapping("/agents")
+    public List<User> getAllAgents() {
+        return service.getAllAgents();
     }
-
+    /*
     @GetMapping("/Enseignants")
     public List<User> getAllEnseignants() {
         return service.getAllEnseignants();

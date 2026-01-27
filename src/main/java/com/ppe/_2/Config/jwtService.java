@@ -1,5 +1,6 @@
 package com.ppe._2.Config;
 
+import com.ppe._2.Models.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -46,6 +47,7 @@ public class jwtService {
                 .orElse(null);
 
         claims.put("role", role);
+        claims.put("id", ((User) userDetails).getId());
 
         return generateToken(claims, userDetails);
     }
@@ -92,5 +94,9 @@ public class jwtService {
     private Key getSignInkey() {
         byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY) ;
         return Keys.hmacShaKeyFor(keyBytes);
+    }
+
+    public Long extractUserId(String token) {
+        return extractClaim(token, claims -> claims.get("id", Long.class));
     }
 }

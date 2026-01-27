@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder @Getter
 @Setter
-@Table(name="users")
+@Table(name="recherches")
 public class Recherche {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,6 +20,6 @@ public class Recherche {
     private String critere;
     private LocalDate dateRecherche;
 
-    @ManyToOne
-    private Agents agents;
+    //@ManyToOne
+    //private Agents agents;
 }

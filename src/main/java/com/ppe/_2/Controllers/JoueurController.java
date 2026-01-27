@@ -1,26 +1,47 @@
 package com.ppe._2.Controllers;
 
 
+import com.ppe._2.Config.jwtService;
 import com.ppe._2.Models.Joueurs;
 import com.ppe._2.Services.JoueursService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/Joueurs")
+@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/joueurs")
 public class JoueurController {
     private final JoueursService joueursService;
+    private final jwtService jwtService;
+
+
 
     // ➕ Créer un joueur
-    @PostMapping
+    /*@PostMapping
     public ResponseEntity<Joueurs> creerJoueur(@RequestBody Joueurs joueur) {
         return ResponseEntity.ok(joueursService.creerJoueur(joueur));
+    }*/
+
+    @PostMapping
+    public ResponseEntity<Joueurs> creer(
+            @RequestBody Joueurs joueur,
+            @RequestHeader("Authorization") String authHeader
+    ) {
+        String token = authHeader.substring(7);
+        Long userId = jwtService.extractUserId(token);
+
+        return ResponseEntity.ok(joueursService.creerJoueur(userId, joueur));
     }
+
+
+
 
     // 🔄 Modifier un joueur
     @PutMapping("/{id}")
@@ -37,8 +58,15 @@ public class JoueurController {
     }
 
     // 🔍 Trouver par ID
-    @GetMapping("/{id}")
+    /*@GetMapping("/{id}")
     public ResponseEntity<Joueurs> trouverParId(@PathVariable Long id) {
+        return joueursService.trouverParId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }*/
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Joueurs> getById(@PathVariable Long id) {
         return joueursService.trouverParId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -77,4 +105,28 @@ public class JoueurController {
         joueursService.supprimer(id);
         return ResponseEntity.noContent().build();
     }
+
+    /*@GetMapping("/email/{email}")
+    public ResponseEntity<Joueurs> getByEmail(@PathVariable String email) {
+        return joueursService.trouverParEmail(email)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }*/
+    // ✅ EMAIL AVEC REQUEST PARAM (SÛR)
+    /*@GetMapping("/by-email")
+    public ResponseEntity<Joueurs> getByEmail(@RequestParam String email) {
+
+        return joueursService.trouverParEmail(email)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/by-email")
+    public ResponseEntity<Joueurs> getByEmail(@RequestParam String email) {
+
+        return joueursService.trouverParEmail(email)
+                .map(joueur -> ResponseEntity.ok(joueur))
+                .orElse(ResponseEntity.notFound().build());
+    }*/
+
 }

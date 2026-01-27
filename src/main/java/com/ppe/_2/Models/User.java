@@ -1,5 +1,7 @@
 package com.ppe._2.Models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -12,66 +14,84 @@ import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 
-@Entity
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@SuperBuilder
-@Getter
-@Setter
-@Table(name="users")
-public class User implements UserDetails {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Entity
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @SuperBuilder
+    @Getter
+    @Setter
+    @Table(name="users")
+    //@Inheritance(strategy = InheritanceType.JOINED)
+    //@DiscriminatorColumn(name = "dtype", discriminatorType = DiscriminatorType.STRING)
+    public class User implements UserDetails {
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
-    private String nom;
-    private String prenoms;
-    private String email;
-    private String password;
-    private String telephone;
-    private LocalDate dateInscription;
-    private Status  status;
+        private String nomUtilisateur;
+        private String email;
+        private String password;
+        private String telephone;
+        private LocalDate dateInscription;
+        private Status  status;
+
+        @OneToOne(mappedBy = "user")
+        @JsonIgnore
+        @JsonManagedReference
+        private Joueurs joueur;
+
+        @OneToOne(mappedBy = "user")
+        @JsonIgnore
+        @JsonManagedReference
+        private Agents agent;
 
 
-    @Enumerated(EnumType.STRING)
-    private Role role;
+        @Enumerated(EnumType.STRING)
+        private Role role;
 
 
 
 
 
     @Override
+    @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority(role.name()));
     }
 
     @Override
+    @JsonIgnore
     public String getPassword() {
         return password;
     }
 
     @Override
+    @JsonIgnore
     public String getUsername() {
         return email;
     }
 
     @Override
+    @JsonIgnore
     public boolean isAccountNonExpired() {
         return UserDetails.super.isAccountNonExpired();
     }
 
     @Override
+    @JsonIgnore
     public boolean isAccountNonLocked() {
         return UserDetails.super.isAccountNonLocked();
     }
 
     @Override
+    @JsonIgnore
     public boolean isCredentialsNonExpired() {
         return UserDetails.super.isCredentialsNonExpired();
     }
 
     @Override
+    @JsonIgnore
     public boolean isEnabled() {
         return UserDetails.super.isEnabled();
     }

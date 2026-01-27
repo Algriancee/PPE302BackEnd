@@ -2,6 +2,7 @@ package com.ppe._2.Services;
 
 
 import com.ppe._2.Models.Medias;
+import com.ppe._2.Models.ProfilJoueurs;
 import com.ppe._2.Repository.MediasRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,7 @@ public class MediasService {
             media.setUrl(mediaMisAJour.getUrl());
             media.setDescription(mediaMisAJour.getDescription());
             media.setDateUpload(mediaMisAJour.getDateUpload());
-            media.setJoueur(mediaMisAJour.getJoueur());
+            //media.setJoueur(mediaMisAJour.getJoueur());
             return mediaRepository.save(media);
         });
     }
@@ -47,4 +48,8 @@ public class MediasService {
     public void supprimer(Long id) {
         mediaRepository.deleteById(id);
     }
+
+    //public Optional<Medias> trouverParEmail(String email) {
+        //return mediaRepository.findByEmail(email);
+    //}
 }

@@ -1,5 +1,6 @@
 package com.ppe._2.Models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,5 +22,6 @@ public class ProfilJoueurs {
 
     @OneToOne
     @JoinColumn(name = "joueur_id")
+    @JsonBackReference
     private Joueurs joueur;
 }

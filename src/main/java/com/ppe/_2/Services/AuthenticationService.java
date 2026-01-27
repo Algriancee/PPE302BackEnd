@@ -19,6 +19,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -36,9 +37,11 @@ public class AuthenticationService {
           .role(request.getRole())
           .password(passwordEncoder.encode(request.getPassword()))
           .email(request.getEmail())
-          .prenoms(request.getPrenom())
-          .nom(request.getNom())
-         .build();
+          .telephone(request.getTelephone())
+          .dateInscription(request.getDateInscription() != null ? request.getDateInscription() : LocalDate.now())
+          //.prenoms(request.getPrenom())
+          .nomUtilisateur(request.getNomUtlisateur())
+          .build();
         repository.save(user);
         var jwtToken = jwtService.generateToken(user);
         return AuthenticationResponse.builder()
@@ -70,18 +73,19 @@ public class AuthenticationService {
     }
 
     // Récupérer tous les élèves
-    public List<User> getAllEleves() {
-        return repository.findByRole(Role.valueOf("ELEVE"));
+    public List<User> getAllJoueurs() {
+        return repository.findByRole(Role.valueOf("JOUEURS"));
     }
-    public List<User> getAllParents() {
-        return repository.findByRole(Role.valueOf("PARENT"));
+    public List<User> getAllAgents() {
+        return repository.findByRole(Role.valueOf("AGENTS"));
     }
-    public List<User> getAllEnseignants() {
-        return repository.findByRole(Role.valueOf("ENSEIGNANT"));
+    public List<User> getAllAdmin() {
+        return repository.findByRole(Role.valueOf("ADMIN"));
     }
     public List<User> getAllUsers() { return repository.findAll();
     }
     public void deleteUser(Long id) {repository.deleteById(id);
     }
+
 
 }

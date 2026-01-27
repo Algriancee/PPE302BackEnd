@@ -1,9 +1,11 @@
 package com.ppe._2.Services;
 
+import com.ppe._2.Models.Agents;
 import com.ppe._2.Models.Status;
 import com.ppe._2.Models.User;
 import com.ppe._2.Repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
@@ -44,6 +46,10 @@ public class UserService {
 
     public void supprimer(Long id) {
         repository.deleteById(id);
+    }
+
+    public Optional<User> findById(Long id) {
+        return repository.findById(id);
     }
 }
 
