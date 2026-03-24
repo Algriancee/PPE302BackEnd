@@ -51,6 +51,10 @@ import java.util.List;
         private Role role;
 
 
+        @Column(nullable = false)
+        private boolean enabled = false;
+
+
 
 
 
@@ -90,9 +94,9 @@ import java.util.List;
         return UserDetails.super.isCredentialsNonExpired();
     }
 
-    @Override
-    @JsonIgnore
-    public boolean isEnabled() {
-        return UserDetails.super.isEnabled();
-    }
+        @Override
+        @JsonIgnore
+        public boolean isEnabled() {
+            return this.enabled;
+        }
 }

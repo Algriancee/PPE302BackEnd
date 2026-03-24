@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +30,7 @@ public class AuthenticationService {
     private final PasswordEncoder passwordEncoder;
     private final jwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final ValidationService validationService;
 
 
 
@@ -42,7 +44,10 @@ public class AuthenticationService {
           //.prenoms(request.getPrenom())
           .nomUtilisateur(request.getNomUtlisateur())
           .build();
-        repository.save(user);
+        user = repository.save(user);
+        this.validationService.enregistrer(user);
+
+
         var jwtToken = jwtService.generateToken(user);
         return AuthenticationResponse.builder()
                 .token(jwtToken)
@@ -87,5 +92,7 @@ public class AuthenticationService {
     public void deleteUser(Long id) {repository.deleteById(id);
     }
 
-
+    public void activation(Map<String, String> activation) {
+        validationService.validerCode(activation);
+    }
 }

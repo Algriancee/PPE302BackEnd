@@ -52,6 +52,7 @@ public class SecurityConfiguration {
                 )*/
                 .authorizeHttpRequests(auth -> auth
                         .anyRequest().permitAll() // donner accès à toutes les routes
+
                 )
                 .sessionManagement(sess -> sess
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)

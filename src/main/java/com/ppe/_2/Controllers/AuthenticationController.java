@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
@@ -55,6 +56,17 @@ public class AuthenticationController {
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable Long id) {
         service.deleteUser(id);
+    }
+
+    @PostMapping("/activation")
+    public ResponseEntity<?> activation(@RequestBody Map<String, String> activation) {
+        try {
+            service.activation(activation);
+            return ResponseEntity.ok(Map.of("message", "Compte activé avec succès"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", e.getMessage()));
+        }
     }
     
 
