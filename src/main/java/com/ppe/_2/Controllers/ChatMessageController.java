@@ -25,6 +25,12 @@ public class ChatMessageController {
 
     @MessageMapping("/chat")
     public void processChatMessage(@Payload ChatMessage chatMessage) {
+
+        if (chatMessage.getRecipientId() == null || chatMessage.getRecipientId().isEmpty()) {
+            System.out.println("⚠️ recipientId est null !");
+            return;
+        }
+
         ChatMessage saveMsg = chatMessageService.save(chatMessage);
         messagingTemplate.convertAndSendToUser(
                 chatMessage.getRecipientId(),"/queue/messages",

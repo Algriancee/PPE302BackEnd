@@ -25,7 +25,7 @@ public class UserController {
 
 
 
-
+    /*
     @MessageMapping("/user.addUser")
     @SendTo("/user/topic")
     public User addUser(@Payload User user) {
@@ -35,6 +35,20 @@ public class UserController {
 
     @MessageMapping("/user.disconnectUser")
     @SendTo("/user/topic")
+    public User disconnectUser(@Payload User user) {
+        service.disconnectUser(user);
+        return user;
+    }*/
+
+    @MessageMapping("/user.addUser")
+    @SendTo("/topic/public")         // ← hors du préfixe /user/
+    public User addUser(@Payload User user) {
+        service.saveUser(user);
+        return user;
+    }
+
+    @MessageMapping("/user.disconnectUser")
+    @SendTo("/topic/public")         // ← même correction
     public User disconnectUser(@Payload User user) {
         service.disconnectUser(user);
         return user;

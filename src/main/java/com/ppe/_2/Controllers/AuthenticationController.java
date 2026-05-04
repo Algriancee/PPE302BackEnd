@@ -68,6 +68,17 @@ public class AuthenticationController {
                     .body(Map.of("message", e.getMessage()));
         }
     }
+
+    @PostMapping("/admin/create-user")
+    public ResponseEntity<?> createUserByAdmin(@RequestBody RegisterRequest request) {
+        try {
+            AuthenticationResponse response = service.createUserByAdmin(request);
+            return ResponseEntity.ok(response); // ← retourne le token et le role
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", e.getMessage()));
+        }
+    }
     
 
 

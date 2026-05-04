@@ -16,7 +16,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class RegisterRequest {
 
-    private String nomUtlisateur;
+    private String nomUtilisateur;
     //private String prenom;
     private String email;
     private String telephone;

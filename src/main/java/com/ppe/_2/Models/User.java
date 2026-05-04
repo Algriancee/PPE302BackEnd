@@ -34,7 +34,7 @@ import java.util.List;
         private String password;
         private String telephone;
         private LocalDate dateInscription;
-        private Status  status;
+        private Status  status  = Status.OFFLINE;
 
         @OneToOne(mappedBy = "user")
         @JsonIgnore
@@ -61,7 +61,7 @@ import java.util.List;
     @Override
     @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role.name()));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
     }
 
     @Override

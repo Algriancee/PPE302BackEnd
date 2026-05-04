@@ -51,6 +51,12 @@ public class SecurityConfiguration {
                         .anyRequest().authenticated()
                 )*/
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/api/v1/auth/activation").permitAll()
+                        .requestMatchers(POST,"/api/v1/auth/authenticate").permitAll()
+                        .requestMatchers("/ws/**").permitAll()        // ← ajouter
+                        .requestMatchers("/user/**").permitAll()      // ← ajouter
+                        .requestMatchers("/messages/**").permitAll()  // ← ajouter
                         .anyRequest().permitAll() // donner accès à toutes les routes
 
                 )

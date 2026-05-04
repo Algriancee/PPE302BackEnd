@@ -17,7 +17,7 @@ public class UserService {
 
 
     private final UserRepository repository ;
-
+       /*
     public void saveUser(User user) {
         user.setStatus(Status.ONLINE);
         repository.save(user);
@@ -31,7 +31,24 @@ public class UserService {
             storedUser.setStatus(Status.OFFLINE);
             repository.save(storedUser);
         }
+    }*/
+
+    public void saveUser(User user) {
+        repository.findById(user.getId()).ifPresent(storedUser -> {
+            storedUser.setStatus(Status.ONLINE);
+            repository.save(storedUser);
+            System.out.println("✅ ONLINE: " + storedUser.getEmail());
+        });
     }
+
+    public void disconnectUser(User user) {
+        repository.findById(user.getId()).ifPresent(storedUser -> {
+            storedUser.setStatus(Status.OFFLINE);
+            repository.save(storedUser);
+            System.out.println("✅ OFFLINE: " + storedUser.getEmail());
+        });
+    }
+
 
     public List<User> findConnectedUsers() {
         return repository.findAllByStatus(Status.ONLINE);

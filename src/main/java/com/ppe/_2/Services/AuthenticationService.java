@@ -9,6 +9,7 @@ import com.ppe._2.Controllers.AuthenticationRequest;
 import com.ppe._2.Controllers.AuthenticationResponse;
 import com.ppe._2.Controllers.RegisterRequest;
 import com.ppe._2.Models.Role;
+import com.ppe._2.Models.Status;
 import com.ppe._2.Models.User;
 import com.ppe._2.Repository.UserRepository;
 import io.jsonwebtoken.Jwts;
@@ -41,8 +42,8 @@ public class AuthenticationService {
           .email(request.getEmail())
           .telephone(request.getTelephone())
           .dateInscription(request.getDateInscription() != null ? request.getDateInscription() : LocalDate.now())
-          //.prenoms(request.getPrenom())
-          .nomUtilisateur(request.getNomUtlisateur())
+          .status(Status.OFFLINE)
+          .nomUtilisateur(request.getNomUtilisateur())
           .build();
         user = repository.save(user);
         this.validationService.enregistrer(user);
@@ -94,5 +95,32 @@ public class AuthenticationService {
 
     public void activation(Map<String, String> activation) {
         validationService.validerCode(activation);
+    }
+
+    public AuthenticationResponse createUserByAdmin(RegisterRequest request) { // ← void remplacé par AuthenticationResponse
+
+        // Vérifier si email déjà utilisé
+        if (repository.findByEmail(request.getEmail()).isPresent()) {
+            throw new RuntimeException("Email déjà utilisé");
+        }
+
+        var user = User.builder()
+                .nomUtilisateur(request.getNomUtilisateur())
+                .email(request.getEmail())
+                .telephone(request.getTelephone())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role(request.getRole())
+                .dateInscription(request.getDateInscription() != null ? request.getDateInscription() : LocalDate.now())
+                .enabled(true)
+                .status(Status.OFFLINE)
+                .build();
+
+        repository.save(user);
+
+        var jwtToken = jwtService.generateToken(user);
+        return AuthenticationResponse.builder()
+                .token(jwtToken)
+                .role(user.getRole().name())
+                .build();
     }
 }
